@@ -1,0 +1,302 @@
+/* Ember Coast GP — sunset interface. System fonts only, no webfonts. */
+:root {
+  --sunset: #ff5a3c;
+  --amber: #ffc93c;
+  --ink: #14161c;
+  --panel: rgba(16, 18, 26, 0.88);
+  --panel-line: rgba(255, 255, 255, 0.14);
+  --text: #f5f2e8;
+  --muted: #b9b4a4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #1b1210;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #4d7a3a;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+}
+
+/* ---- HUD: kept off the road, pinned to the top edge ---- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.hud-left { display: flex; gap: 8px; }
+
+.hud-chip {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-width: 92px;
+  text-align: center;
+}
+
+.hud-chip .label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.hud-chip span:last-child {
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-speed {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 4px 14px 6px;
+  text-align: right;
+  line-height: 1;
+}
+
+.hud-speed #hud-speed {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+
+.hud-speed .unit {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.hud-boost {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.hud-boost.on { opacity: 1; color: #35d0a5; border-color: #35d0a5; }
+
+.boost-bar {
+  width: 74px;
+  height: 6px;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#hud-boost-fill {
+  height: 100%;
+  width: 0%;
+  background: #35d0a5;
+}
+
+#hud-mute {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---- Overlay panels ---- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 14, 0.45);
+}
+
+#overlay.hidden { display: none; }
+
+/* Menu docks to the bottom so the starting grid stays visible above it. */
+#overlay.menu-mode {
+  align-items: flex-end;
+  padding-bottom: 22px;
+  background: rgba(10, 8, 14, 0.25);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 16px;
+  padding: 28px 34px;
+  text-align: center;
+  max-width: 640px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.panel h1.title {
+  margin: 0 0 4px;
+  font-size: 44px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #ff5a3c, #ffc93c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+}
+
+.panel .subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.carlist {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.carcard {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 12px 10px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.carcard:hover { border-color: rgba(255, 255, 255, 0.35); }
+
+.carcard.picked {
+  border-color: var(--car, #fff);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.carcard .carname {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--car, #fff);
+  margin-bottom: 4px;
+}
+
+.carcard .carblurb {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bigbtn {
+  background: linear-gradient(90deg, #ff5a3c, #ff8a3c);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 34px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.bigbtn:hover { filter: brightness(1.12); }
+
+.help {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.countdown {
+  font-size: 150px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.65);
+}
+
+/* ---- Results table ---- */
+.restable {
+  margin: 6px auto 20px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.restable th, .restable td {
+  padding: 7px 16px;
+  font-size: 15px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.restable th {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.restable tr.me td { color: var(--amber); font-weight: 700; }
+
+.restable .dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+#credit {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}

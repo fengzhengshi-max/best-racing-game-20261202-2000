@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast GP — Sunset Circuit Racer</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-chip"><span class="label">LAP</span><span id="hud-lap">1/3</span></div>
+      <div class="hud-chip"><span class="label">POS</span><span id="hud-pos">8 / 8</span></div>
+      <div class="hud-chip"><span class="label">TIME</span><span id="hud-time">00:00.000</span></div>
+      <div class="hud-chip"><span class="label">BEST</span><span id="hud-best">--:--.---</span></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-speed"><span id="hud-speed">0</span><span class="unit">km/h</span></div>
+      <div id="hud-boost" class="hud-boost"><span>BOOST</span><div class="boost-bar"><div id="hud-boost-fill"></div></div></div>
+      <button id="hud-mute" type="button">SOUND ON</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="hidden"></div>
+
+  <div id="credit">EMBER COAST GP · an original sunset-circuit racer · arrows / WASD to drive</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
